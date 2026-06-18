@@ -30,7 +30,17 @@ func ConnectDB() {
 
 	log.Println("Database connected successfully")
 
-	db.AutoMigrate(&models.LegalRegulation{}, &models.LegalVerdict{}, &models.LegalExpert{})
+	db.AutoMigrate(
+		&models.User{},
+		&models.LegalRegulation{},
+		&models.LegalVerdict{},
+		&models.LegalExpert{},
+		&models.LegalCategory{},
+		&models.LegalTag{},
+		&models.LegalArticle{},
+		&models.SubscriptionPlan{},
+		&models.UserSubscription{},
+	)
 	log.Println("Database migrated successfully")
 
 	DB = db
